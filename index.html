@@ -1,351 +1,292 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>像素小站 · 8-bit</title>
-<style>
-/* ================= 基础 ================= */
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  min-height:100vh;background:#10142a;color:#eaf2ff;overflow-x:hidden;
-  font-family:"Courier New",Courier,"PingFang SC","Microsoft YaHei",monospace;
-  -webkit-font-smoothing:none;
-}
-/* 像素格纹背景 */
-.bg-grid{position:fixed;inset:0;z-index:0;
-  background-color:#131735;
-  background-image:
-    linear-gradient(rgba(96,128,255,.10) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(96,128,255,.10) 1px,transparent 1px);
-  background-size:24px 24px;
-}
-/* CRT 扫描线（步进下移，才有像素味） */
-.scanlines{position:fixed;inset:0;z-index:5;pointer-events:none;
-  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.20) 2px 4px);
-  animation:scanMove 6s steps(4) infinite}
-@keyframes scanMove{from{background-position:0 0}to{background-position:0 8px}}
-/* 扫描亮带 */
-.scanbar{position:fixed;left:0;right:0;height:110px;z-index:5;pointer-events:none;
-  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.05),transparent);
-  animation:barMove 7s linear infinite}
-@keyframes barMove{0%{top:-120px}100%{top:100%}}
-
-/* ================= 顶部跑马灯 ================= */
-.marquee{position:relative;z-index:3;background:#10142a;border-bottom:4px solid #ffd94a;
-  overflow:hidden;padding:10px 0}
-.mq-inner{display:flex;width:max-content;animation:mqMove 18s linear infinite;white-space:nowrap}
-.marquee:hover .mq-inner{animation-play-state:paused}
-.mq-text{padding-right:3em;color:#ffd94a;font-size:.9rem;letter-spacing:.18em;font-weight:700}
-@keyframes mqMove{to{transform:translateX(-50%)}}
-
-/* ================= 主卡片 ================= */
-main{position:relative;z-index:2;min-height:calc(100vh - 47px);display:flex;align-items:center;
-  justify-content:center;padding:44px 14px}
-.pixel-card{
-  position:relative;width:min(560px,100%);text-align:center;
-  background:#1b2040;border:4px solid #2d3a70;
-  box-shadow:0 0 0 4px #10142a,8px 8px 0 0 rgba(0,0,0,.45),inset 0 0 0 3px #131735;
-  padding:clamp(24px,5vw,40px) clamp(16px,4vw,34px) 30px}
-/* 卡片角上的像素三角装饰 */
-.pixel-card::before{content:"";position:absolute;top:-4px;left:-4px;width:26px;height:26px;
-  background:linear-gradient(45deg,#ffd94a 0 50%,transparent 50%)}
-.pixel-card::after{content:"";position:absolute;bottom:-4px;right:-4px;width:26px;height:26px;
-  background:linear-gradient(45deg,transparent 0 50%,#7ef29a 50%)}
-
-/* ================= 16×16 像素头像 ================= */
-.avatar-wrap{display:flex;justify-content:center}
-.avatar16{width:176px;height:176px;margin:6px auto 0;display:grid;
-  grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(16,1fr);cursor:pointer;
-  border:4px solid #0d1126;box-shadow:6px 6px 0 rgba(0,0,0,.4);image-rendering:pixelated;
-  transition:transform .1s steps(1)}
-.avatar16:hover{transform:translateY(-4px)}
-.avatar16 i{display:block}
-
-/* ================= 文字 ================= */
-.pix-title{margin-top:20px;font-size:clamp(2.3rem,9vw,3.6rem);font-weight:900;letter-spacing:.14em;
-  color:#ffd94a;text-shadow:0 4px 0 #b45309,0 8px 0 rgba(0,0,0,.35),0 0 18px rgba(255,217,74,.4);
-  animation:pixColor 7s steps(7) infinite}
-@keyframes pixColor{
-  0%,14%{color:#ffd94a}28%{color:#ff9db4}42%{color:#9db4ff}
-  57%{color:#7ef29a}71%{color:#ffb36b}85%{color:#c9a3ff}100%{color:#ffd94a}}
-.sub{margin-top:10px;color:#9fb2e8;font-size:.95rem;letter-spacing:.2em}
-.motto{margin-top:12px;color:#7d93d6;font-size:.84rem;line-height:1.7}
-.motto::before,.motto::after{content:"◆";margin:0 8px;color:#ff6b8a}
-
-/* ================= 技能像素图标 ================= */
-.pix-skills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
-.pskill{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px;
-  border:3px solid #2d3a70;background:#131735;box-shadow:4px 4px 0 rgba(0,0,0,.35);
-  transition:transform .12s steps(2),box-shadow .12s}
-.pskill:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
-.pskill .picon{width:40px;height:40px;display:grid;
-  grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
-.pskill .picon i{display:block}
-.pskill .pname{font-size:.72rem;color:#c6d4ff;letter-spacing:.06em}
-
-/* ================= 按钮 ================= */
-.pix-actions{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-.pix-btn{position:relative;font-family:inherit;font-weight:700;letter-spacing:.1em;cursor:pointer;
-  padding:13px 24px;font-size:.92rem;color:#10142a;background:#ffd94a;
-  border:3px solid #0d1126;box-shadow:5px 5px 0 #0d1126;
-  transition:transform .08s steps(1),box-shadow .08s steps(1),filter .15s}
-.pix-btn:hover{filter:brightness(1.08)}
-.pix-btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #0d1126}
-.pix-btn.green{background:#7ef29a}
-
-/* ================= 社交 ================= */
-.pix-social{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
-.pix-social a{padding:9px 16px;color:#dbe6ff;text-decoration:none;font-size:.8rem;letter-spacing:.08em;
-  background:#131735;border:3px solid #2d3a70;box-shadow:4px 4px 0 rgba(0,0,0,.35);
-  transition:transform .1s steps(2),background .2s,color .2s}
-.pix-social a:hover{transform:translateY(-3px);background:#2d3a70;color:#ffd94a}
-
-.footer-note{margin-top:22px;font-size:.72rem;color:#5c6ea8;letter-spacing:.14em}
-
-/* ================= 像素爆炸碎片 ================= */
-.px{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-50%);
-  width:var(--ps);height:var(--ps);box-shadow:1px 1px 0 rgba(0,0,0,.35);
-  animation:pxFly .85s cubic-bezier(.25,.6,.5,1) forwards}
-@keyframes pxFly{
-  0%{transform:translate(-50%,-50%) scale(1);opacity:1}
-  100%{transform:translate(calc(-50% + var(--vx)),calc(-50% + var(--vy))) rotate(var(--rt)) scale(.35);opacity:0}}
-
-@media(max-width:640px){
-  .avatar16{width:144px;height:144px}
-  .pix-skills{gap:8px}
-  .pskill{padding:8px 9px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>布点的主页 - 记录技术折腾与生活点滴</title>
+  <link rel="stylesheet" href="style.css">
+  <link id="favicon" rel="icon" type="image/webp" href="">
+  <link id="apple-icon" rel="apple-touch-icon" href="">
+  <meta name="apple-mobile-web-app-title" content="布点">
+  <link id="bookmark-icon" rel="bookmark" href="">
+  <link id="pre-icon" rel="apple-touch-icon-precomposed" sizes="180x180" href="">
+  <meta name="description" content="布点的个人主页：记录技术折腾、实用教程与生活感悟，分享好玩的互联网项目与开源工具。">
+  <meta name="theme-color" content="#1C1C1F">
 </head>
-<body>
-<div class="bg-grid"></div>
-<div class="scanlines"></div>
-<div class="scanbar"></div>
 
-<div class="marquee">
-  <div class="mq-inner" id="mqInner"></div>
-</div>
-
-<main>
-  <div class="pixel-card">
-    <div class="avatar-wrap">
-      <div class="avatar16" id="avatar" title="点我眨眨眼"></div>
+<body id="body">
+  <div class="nav">
+    <div class="nav-content">
+      <div class="nav-left">
+        <a href="javascript:scrollToTopWithAnimation()" class="site-logo">
+          <img data-avatar="1" src="" alt="logo" class="site-logo-img">
+          <span class="site-name">布点</span>
+        </a>
+      </div>
+      <div class="nav-center">
+        <a href="javascript:heoWeb.scrollTo('about');" class="nav-item">关于</a>
+        <a href="javascript:heoWeb.scrollTo('blog');" class="nav-item">博客</a>
+        <a href="javascript:heoWeb.scrollTo('media');" class="nav-item">媒体</a>
+        <a href="javascript:heoWeb.scrollTo('social');" class="nav-item">社交</a>
+      </div>
+      <div class="nav-right">
+        <a href="javascript:heoWeb.scrollTo('blog');" class="nav-item">博客</a>
+        <a class="nav-menu" id="nav-menu" aria-label="菜单">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </a>
+      </div>
     </div>
-    <h1 class="pix-title" id="pixName">你的名字</h1>
-    <p class="sub" id="subTitle">一句话身份</p>
-    <p class="motto" id="motto">把复杂留给代码，把简单留给自己。</p>
-
-    <div class="pix-skills" id="skills"></div>
-
-    <div class="pix-actions">
-      <button class="pix-btn" id="boomBtn">💥 像素爆炸</button>
-      <button class="pix-btn green" id="blinkBtn">👀 眨眨眼</button>
-    </div>
-
-    <div class="pix-social" id="social"></div>
-    <p class="footer-note" id="stats"></p>
   </div>
-</main>
+
+  <div class="menu-list" id="menu-list">
+    <a href="javascript:heoWeb.scrollTo('about');" class="nav-item">关于</a>
+    <a href="javascript:heoWeb.scrollTo('blog');" class="nav-item">博客</a>
+    <a href="javascript:heoWeb.scrollTo('media');" class="nav-item">媒体</a>
+    <a href="javascript:heoWeb.scrollTo('social');" class="nav-item">社交</a>
+  </div>
+
+  <div class="first-stack need-padding">
+    <div class="left-Introduce">
+      <div class="title-group">
+        <span class="title">布点</span>
+        <span class="title">BUDIAN</span>
+      </div>
+      <div class="discription">
+        <span class="discription-text">记录<span class="inline-word">技术折腾，</span><br>分享<span class="inline-word">实用干货。</span></span>
+      </div>
+      <div class="first-stack-links">
+        <a href="javascript:heoWeb.scrollTo('about');" class="about-button">了解更多</a>
+        <a href="https://github.com/dacong521" target="_blank" rel="noopener" class="about-button social-button" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+          </svg>
+        </a>
+        <a href="#" class="about-button social-button" title="邮箱" aria-label="邮箱">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-10 6L2 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <a href="javascript:heoWeb.scrollTo('about');" class="right-stack">
+      <img class="banner-img" data-avatar="1" src="" alt="布点的头像" title="布点的头像">
+    </a>
+  </div>
+
+  <div class="avatar-discription" id="about">
+    <span class="avatar-discription-text">“你好，我是布点。这个页面用来记录我的技术折腾、实用教程与生活感悟：从 Linux 自建服务、博客搭建到日常好物，想到什么就记什么。愿这些经验与见解能为你带来一点帮助和启发——我始终相信，分享本身就是一种成长。”</span>
+    <img class="avatar-image" data-avatar="1" src="" alt="布点的头像">
+    <span class="avatar-name">布点</span>
+    <span class="avatar-title">热爱折腾的采购员 · 博客作者</span>
+  </div>
+
+  <div class="product-banner" id="blog" style="background-image: linear-gradient(180deg, #830FC1 0%, #3D00A0 100%);">
+    <div class="banner-info need-padding">
+      <span class="tips">BUDIAN | BLOG</span>
+      <span class="title">发现好工具<span class="punctuation">，</span><br>学点新技术<span class="punctuation">。</span></span>
+      <div class="banner-discription-group">
+        <span class="description">精选并亲测每一款<span class="inline-word">工具<span class="punctuation">，</span></span></span>
+        <span class="description">让你与高效、有趣的利器<span class="inline-word">不期而遇<span class="punctuation">。</span></span></span>
+      </div>
+      <div class="link-group">
+        <a class="primary-button" href="https://blog.budian.top/" target="_blank" rel="noopener">访问博客</a>
+        <a class="second-link" href="javascript:heoWeb.scrollTo('about');">关于博客</a>
+      </div>
+    </div>
+    <div class="banner-pic">
+      <img class="banner-pic-img" data-avatar="1" src="" alt="博客横幅图" loading="lazy">
+    </div>
+  </div>
+
+  <div class="product-group need-padding" id="media">
+    <h2 class="group-title">媒体</h2>
+    <span class="group-description">在各个平台记录生活与折腾，欢迎来找我玩。</span>
+    <div class="group-items">
+
+      <div class="group-item">
+        <a class="group-item-icon" href="https://blog.budian.top/" target="_blank" rel="noopener">
+          <img class="group-item-icon-img" data-avatar="1" src="" alt="博客图标" title="博客" loading="lazy">
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="https://blog.budian.top/" target="_blank" rel="noopener">博客<sup class="hot">热门</sup></a>
+            <a class="discription" href="https://blog.budian.top/" target="_blank" rel="noopener">记录技术折腾与生活点滴</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="https://blog.budian.top/" target="_blank" rel="noopener">访问</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-item">
+        <a class="group-item-icon" href="https://github.com/dacong521" target="_blank" rel="noopener">
+          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path fill="#1C1C1F" d="M512 64C264.6 64 64 264.6 64 512c0 197.4 129 364.6 309.4 425.2 22.8 4.2 31.2-9.9 31.2-22.1 0-10.9-.4-47.1-.6-85.6-125.2 27.3-151.7-54.1-151.7-54.1-20.8-52.6-50.7-66.6-50.7-66.6-41.5-28.4 3.1-27.8 3.1-27.8 45.8 3.2 69.9 47.1 69.9 47.1 40.8 69.8 106.9 49.7 133 37.9 4.1-29.5 16-49.7 29.1-61.1-100.1-11.4-205.4-50.1-205.4-222.6 0-49.3 17.6-89.5 46.4-121.1-4.7-11.4-20.4-57.3 4.4-119.5 0 0 38.5-12.3 126.2 46.9 36.6-10.2 75.8-15.3 114.8-15.5 39 .2 78.2 5.3 114.8 15.5 87.7-59.2 126.2-46.9 126.2-46.9 24.8 62.2 9.1 108.1 4.4 119.5 28.8 31.6 46.4 71.8 46.4 121.1 0 172.9-105.5 211.1-205.8 222.4 16.2 14.1 30.7 41.6 30.7 83.9 0 60.6-.5 109.4-.5 124.3 0 12.3 8.2 26.5 31.4 22C831.2 876.4 960 709.2 960 512 960 264.6 759.4 64 512 64z"/></svg>
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="https://github.com/dacong521" target="_blank" rel="noopener">GitHub</a>
+            <a class="discription" href="https://github.com/dacong521" target="_blank" rel="noopener">收藏与分享好玩的开源项目</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="https://github.com/dacong521" target="_blank" rel="noopener">访问</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-item">
+        <a class="group-item-icon" href="#">
+          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M512 512m-448 0a448 448 0 1 0 896 0 448 448 0 1 0-896 0Z" fill="#608BE9"></path><path d="M192 302m32 0l576 0q32 0 32 32l0 356q0 32-32 32l-576 0q-32 0-32-32l0-356q0-32 32-32Z" fill="#EAEDF5"></path><path d="M224 722h576c17.673 0 32-14.327 32-32v-58C660.96 493.333 554.294 424 512 424c-42.294 0-148.96 69.333-320 208v58c0 17.673 14.327 32 32 32z" fill="#CCDAF7"></path><path d="M224 302h576c17.673 0 32 14.327 32 32v58C651.35 517.333 544.683 580 512 580c-32.683 0-139.35-62.667-320-188v-58c0-17.673 14.327-32 32-32z" fill="#FFFFFF"></path></svg>
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="#">邮箱</a>
+            <a class="discription" href="#">欢迎来信交流与合作</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="#">写信</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-item">
+        <a class="group-item-icon" href="#">
+          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#4EDD92"></path><path d="M706.56 249.6H422.4c-56.32 0-101.12 39.68-101.12 88.32v43.52c3.84-1.28 7.68-1.28 11.52-1.28 38.4-2.56 81.92-3.84 120.32 8.96 62.72-2.56 124.16 1.28 185.6 17.92 93.44 24.32 80.64 112.64 80.64 195.84 49.92-5.12 89.6-42.24 89.6-87.04V337.92c-1.28-48.64-46.08-88.32-102.4-88.32z" fill="#FFFFFF" opacity=".5"></path><path d="M632.32 335.36h-307.2c-60.16 0-110.08 49.92-110.08 110.08v218.88c0 60.16 49.92 110.08 110.08 110.08h307.2c60.16 0 110.08-49.92 110.08-110.08V445.44c0-60.16-49.92-110.08-110.08-110.08z m-208.64 101.12h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m-98.56 0h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m307.2 250.88h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76s-8.96 21.76-21.76 21.76z m0-110.08h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76 0 11.52-8.96 21.76-21.76 21.76z" fill="#FFFFFF"></path></svg>
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="#">留言板</a>
+            <a class="discription" href="#">有什么想对我说的？</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="#">留爪</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-item">
+        <a class="group-item-icon" href="#">
+          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M0 512a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#85C2FF"></path><path d="M605.7984 474.760533l-0.682667-1.570133c-0.1024-0.1024-0.1024-0.170667-0.2048-0.341333a35.6352 35.6352 0 1 0-63.3856 32.426666c9.898667 22.357333 5.563733 49.5616-12.6976 67.925334L433.186133 669.013333a60.928 60.928 0 0 1-86.084266 0 60.928 60.928 0 0 1 0-86.084266l35.6352-35.669334-0.238934-0.238933a35.601067 35.601067 0 1 0-49.5616-50.858667l-0.1024-0.1024-36.352 36.352a132.164267 132.164267 0 0 0 0 186.948267 132.164267 132.164267 0 0 0 186.948267 0l95.914667-95.914667a132.232533 132.232533 0 0 0 26.453333-148.6848z" fill="#FFFFFF"></path><path d="M731.4432 292.317867a132.164267 132.164267 0 0 0-186.948267 0l-95.914666 95.914666a132.232533 132.232533 0 0 0-26.5216 148.616534l0.682666 1.536c0.1024 0.1024 0.1024 0.2048 0.170667 0.341333a35.6352 35.6352 0 1 0 63.3856-32.426667 61.303467 61.303467 0 0 1 12.6976-67.925333l95.744-95.709867a60.928 60.928 0 0 1 86.084267 0 60.928 60.928 0 0 1 0 86.084267l-35.6352 35.6352 0.238933 0.273067a35.601067 35.601067 0 1 0 49.595733 50.858666l0.068267 0.1024 36.352-36.352a132.3008 132.3008 0 0 0 0-186.948266z" fill="#FFFFFF"></path></svg>
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="#">友情链接</a>
+            <a class="discription" href="#">与我志同道合的有趣灵魂</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="#">交换</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="product-group need-padding" id="social">
+    <h2 class="group-title">社交</h2>
+    <span class="group-description">在数字世界里，建立真实的连接。</span>
+    <div class="group-items">
+
+      <div class="group-item">
+        <a class="group-item-icon" href="#">
+          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M0 512a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#85C2FF"></path><path d="M605.7984 474.760533l-0.682667-1.570133c-0.1024-0.1024-0.1024-0.170667-0.2048-0.341333a35.6352 35.6352 0 1 0-63.3856 32.426666c9.898667 22.357333 5.563733 49.5616-12.6976 67.925334L433.186133 669.013333a60.928 60.928 0 0 1-86.084266 0 60.928 60.928 0 0 1 0-86.084266l35.6352-35.669334-0.238934-0.238933a35.601067 35.601067 0 1 0-49.5616-50.858667l-0.1024-0.1024-36.352 36.352a132.164267 132.164267 0 0 0 0 186.948267 132.164267 132.164267 0 0 0 186.948267 0l95.914667-95.914667a132.232533 132.232533 0 0 0 26.453333-148.6848z" fill="#FFFFFF"></path><path d="M731.4432 292.317867a132.164267 132.164267 0 0 0-186.948267 0l-95.914666 95.914666a132.232533 132.232533 0 0 0-26.5216 148.616534l0.682666 1.536c0.1024 0.1024 0.1024 0.2048 0.170667 0.341333a35.6352 35.6352 0 1 0 63.3856-32.426667 61.303467 61.303467 0 0 1 12.6976-67.925333l95.744-95.709867a60.928 60.928 0 0 1 86.084267 0 60.928 60.928 0 0 1 0 86.084267l-35.6352 35.6352 0.238933 0.273067a35.601067 35.601067 0 1 0 49.595733 50.858666l0.068267 0.1024 36.352-36.352a132.3008 132.3008 0 0 0 0-186.948266z" fill="#FFFFFF"></path></svg>
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="#">友情链接</a>
+            <a class="discription" href="#">与我志同道合的有趣灵魂。</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="#">交换</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-item">
+        <a class="group-item-icon" href="#">
+          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#4EDD92"></path><path d="M706.56 249.6H422.4c-56.32 0-101.12 39.68-101.12 88.32v43.52c3.84-1.28 7.68-1.28 11.52-1.28 38.4-2.56 81.92-3.84 120.32 8.96 62.72-2.56 124.16 1.28 185.6 17.92 93.44 24.32 80.64 112.64 80.64 195.84 49.92-5.12 89.6-42.24 89.6-87.04V337.92c-1.28-48.64-46.08-88.32-102.4-88.32z" fill="#FFFFFF" opacity=".5"></path><path d="M632.32 335.36h-307.2c-60.16 0-110.08 49.92-110.08 110.08v218.88c0 60.16 49.92 110.08 110.08 110.08h307.2c60.16 0 110.08-49.92 110.08-110.08V445.44c0-60.16-49.92-110.08-110.08-110.08z m-208.64 101.12h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m-98.56 0h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m307.2 250.88h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76s-8.96 21.76-21.76 21.76z m0-110.08h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76 0 11.52-8.96 21.76-21.76 21.76z" fill="#FFFFFF"></path></svg>
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="#">留言板</a>
+            <a class="discription" href="#">有什么想对我说的？</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="#">留爪</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-item">
+        <a class="group-item-icon" href="javascript:heoWeb.scrollTo('about');">
+          <img class="group-item-icon-img" data-avatar="1" src="" alt="关于我图标" title="关于我" loading="lazy">
+        </a>
+        <div class="group-info-group">
+          <div class="group-info">
+            <a class="title" href="javascript:heoWeb.scrollTo('about');">关于我</a>
+            <a class="discription" href="javascript:heoWeb.scrollTo('about');">深入了解我的故事</a>
+          </div>
+          <div class="group-info-button">
+            <a class="linkbutton" href="javascript:heoWeb.scrollTo('about');">更多</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-content need-padding">
+      <span class="info">Copyright © 2026 布点 保留所有权利。</span>
+      <div class="info-group">
+        <a class="info" href="https://github.com/fivor/ZrfWeb" target="_blank" rel="noopener nofollow">本站主题：ZrfWeb</a>
+        <a class="info" href="https://github.com/zhheo/HeoWeb" target="_blank" rel="noopener nofollow">原始主题：HeoWeb</a>
+      </div>
+    </div>
+  </div>
+
+</body>
 
 <script>
-/* ============================================================
-   ① 只改这一块就够了 —— 名字、简介、技能、链接、底注
-   ============================================================ */
-const CONFIG = {
-  name: "布点",
-  title: "折腾派 · 数码与自建服务",
-  motto: "人生苦短，及时行乐！",
-  marquee: "♪ 欢迎来到布点的小站 ♪ 记录折腾与踩坑 ♪ 保持好奇，持续创造 ♪ 折腾不止，记录不止 ♪ ",
-  stats: "折腾派 · 自建服务 · 持续记录",
-  skills: [
-    { icon: "code",  name: "Linux" },
-    { icon: "js",    name: "Docker" },
-    { icon: "music", name: "Hexo" },
-    { icon: "star",  name: "自建服务" }
-  ],
-  links: [
-    { label: "GITHUB", href: "https://github.com/dacong521" },
-    { label: "博客",   href: "https://blog.budian.top/" }
-  ]
+var heoWeb = {
+  showMenu: function() { document.getElementById("body").classList.add("show-menu"); },
+  hideMenu: function() { document.getElementById("body").classList.remove("show-menu"); },
+  scrollTo: function(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    var targetPosition = target.offsetTop - 60;
+    var startPosition = window.pageYOffset;
+    var distance = targetPosition - startPosition;
+    var startTime = null;
+    function ease(t,b,c,d){ t/=d/2; if(t<1) return c/2*t*t+b; t--; return -c/2*(t*(t-2)-1)+b; }
+    function animation(currentTime){ if(startTime===null) startTime=currentTime; var el=currentTime-startTime; window.scrollTo(0,ease(el,startPosition,distance,600)); if(el<600) requestAnimationFrame(animation); }
+    requestAnimationFrame(animation);
+  }
 };
-
-/* ============================================================
-   ② 16×16 像素头像
-   .=透明 H=头发 S=皮肤 E=眼白 P=瞳孔 M=嘴 C=衣服
-   ============================================================ */
-const PALETTE = { ".":"transparent", H:"#3b2b1f", S:"#f6c79f", E:"#fdf8f2",
-                  P:"#241f21", M:"#e2574c", C:"#4d96ff" };
-
-const FACE = [
-  "................",
-  "....HHHHHHHH....",
-  "..HHHHHHHHHHHH..",
-  ".HHHHHHHHHHHHHH.",
-  ".HHHHHHHHHHHHHH.",
-  ".HHSSSSSSSSSSHH.",
-  ".HSSSSSSSSSSSSH.",
-  ".HSEESSSSSSEESH.",
-  ".HSEPSSSSSSPESH.",
-  ".HSSSSSSSSSSSSH.",
-  ".HSSSSMMMMSSSSH.",
-  ".HSSSSSSSSSSSSH.",
-  "..HHSSSSSSSSHH..",
-  "...HHHHHHHHHH...",
-  "....CCCCCCCC....",
-  "..CCCC....CCCC.."
-];
-/* 眨眼时把这两行眼睛涂成皮肤色 */
-const EYE_ROWS = [7, 8];
-
-/* ============================================================
-   ③ 8×8 像素技能图标
-   ============================================================ */
-const ICONS = {
-  code:  ["........","...##...","..#..#..",".#....#.",".#....#.","..#..#..","...##...","........"],
-  js:    ["...##...","..####..","..#.##..",".#..#...",".#..#...","..#.##..","..####..","...##..."],
-  music: ["..##....","..##....","..##....","..##.##.",".#####..","...###..","........","........"],
-  star:  ["....#...","...###..","..#####.",".#######","..#####.","...###..","....#...","........"]
-};
-const ICON_COLOR = { code:"#7ad7ff", js:"#ffd94a", music:"#ff9db4", star:"#c9a3ff" };
-
-/* ============================================================
-   ④ 渲染
-   ============================================================ */
-const avatarBox = document.getElementById("avatar");
-
-function renderFace(map){
-  if (avatarBox.childElementCount !== 256) {
-    avatarBox.innerHTML = "";
-    for (let i = 0; i < 256; i++) avatarBox.appendChild(document.createElement("i"));
-  }
-  const cells = avatarBox.children;
-  let k = 0;
-  for (let y = 0; y < 16; y++){
-    for (let x = 0; x < 16; x++){
-      cells[k++].style.background = PALETTE[map[y][x]] || "transparent";
-    }
-  }
+function scrollToTopWithAnimation(){
+  var duration=600, startPosition=window.pageYOffset, distance=-window.pageYOffset, startTime=null;
+  function easeInOutQuad(t,b,c,d){ t/=d/2; if(t<1) return c/2*t*t+b; t--; return -c/2*(t*(t-2)-1)+b; }
+  function animation(currentTime){ if(!startTime) startTime=currentTime; var el=currentTime-startTime; window.scrollTo(0,easeInOutQuad(el,startPosition,distance,duration)); if(el<duration) requestAnimationFrame(animation); }
+  requestAnimationFrame(animation);
 }
-renderFace(FACE);
-
-/* 社交链接 */
-const social = document.getElementById("social");
-CONFIG.links.forEach(l => {
-  const a = document.createElement("a");
-  a.href = l.href;
-  a.textContent = l.label;
-  if (/^https?:/.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
-  social.appendChild(a);
+var AVATAR = "data:image/webp;base64,UklGRsoQAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIsAAAABDzD/ERHCTW3bUnMy/hIJXwrSPtKQ8iVQzjPcu0idIqL/EwDMy2XimBcxHFolHhYZqLQHZC1AoxXQahFGrYRZS7CYVM6jdl7ZCV7jFK0T7xud0pud9HvL39vZSb83OqXXOvG+ximyE7zaeVXOAwdmLcGoldBqERqtgKwFqLQHoAG0SjxkJRyYrxIAAFZQOCAYEAAAkDwAnQEqgACAAD6RNpVIJaKiI7J5HeiwEglAF99KG1fVPNz69dehhwN9cr1k7gznm/O937Heof8hjOMpTkFip5tfoX7l6DGN+037f48uUTxq1CLmPafWy9A73d+9f8n0V/wfN3Sy6AvjA6H/rn2C+mu3Aiihj6O/QRUp0+QNbp0+CdAe6TMWB08342axL9DuSwoX0Dr/NyUfBoCv8WsI8aHVKy637tUb69h4XLDoMK0xyXwbYkXBVcvyzDCByDi928X9S3pss5itbLdeA8xPXWwNR+wrI8vcpjObBbsnzf0GmKpeKGqnxKviGyQbHYvs83vmbOwTjsjXIp0st869bGT278kG4mccIuEz2P+9O0AY+JIywperSdBVBx5X13WbxdHdWk/fFCg9VLbmBGRh5nJyYurp+N4wzBCAvIDrYKpp90t4K+pVnlxBEvJvEMCkCNQOQR5B0DCznNtYAE7FGO3w+caXN17ifTGgUWeTqIDFMsYurUGKIR15gwM/DYalsX+8HNEUkUqH7VKm9Sf/xxZy4w+vt3oM6fluot07j8WelGzHFJJWWqHwA3AOYwWDVg8igaON93oMPQXBu8WgUtbFRhf/tL2ztypWkCnR5SV+oqizsSOpIixllEOBAmEksvmEHJxZuACCirWoYAD+/rm6aAxHMDt6JPCwkCVZyk6lByyzchQwqgUdolS42EjjZSMEygh6tlefxvq7GZ23ENVG1QKI+EtN4OYyM7mRc4WkeH8uB/DvgctuqSynMczyaxiPAfAiQdzAR/kMowpT5cFNvlD/9DV7uihEiqPwPHqhPjnr8Slq5u1KZjW5QQHnZBoUP7iMG8OkTcZ8f5pqB6CNJu7qMBPpb9imViuEws80kRvRG+d2i7nlPmNh/AbJczlio1ijuRTBiKnF57END2c7cNBUuoL3KxMWvo054IM9Ufrm2+/iyKLRC09Zclk1XJG59Fc4NE49iExC0OMDDzNaKtmwldd1ibIQDlFNSqP32Nz/6/BgvE0nhCurnUndvHMobD4obWi7KfjBAU3bBkP/miS1GDPBLXjT2nGPb+MIwDOB22Fym1vcgwl1ZnSsbohEZHwIEyf7CHAoS76j4ltW3YVHqU18lcQAUEtAo5FtlZyY0WXlII01czWsY7ZjzgkfNILK70jWXTiaqtxaNfSu/unJ+aa/ZRtMmDjbyy8s280Ej3peyr/B4F9zLcpwrVXm74Y7T+OfarRg75PnPGGLbZuIk+r7oCMBKYYEqbN4Jv1yYECg5j/jbE0Y46sC0xtrw1XHJA8vAOBoKrarfj1U3UrrnfFX0xKMlJxCmGX6sWosrwZGqx/cAJZBG4gL7SfBFNglAB+7iY6YZeZnTem5aCvl2tLL/bdaKj48elCrGp55xwsS1W/U9VAhFv+kOzGnJ504JJa4nCEJGAkjKmKNSvFCZNqIg46NfKYkl9coXeM0QObg48uVcOIHMqcI+2SoZN3HtT6TFstSTRjA7sXdw7V9t0jMCOs4X7AzG7UmRz1cbXdIC1e/S2ZVvRPQexkDjRDeZjDY2TcMmk5sSm0oD1rR/wylWwgARo6aOLn31dZBFzkfjj+KTDAcYEFfF+RpH4T0zT28kQU12Z5y+cxX6eg88bcI/0bMdEjRTJSK7N61rTqGMUEPDXYHQLEz2u6U5FcRRtCetn5p/IP9HtWJejLpwgoMopoJjqRDufpqN/QAqIOCvtnVydpoNJV5uolRdlkKEzTw6GmU91LJQsA458rqCOi1qx4F/xSCHygSdHqlVz1H2vUwnwEfxut5yNKVKiGib6NMBXwXSaaiJ2WxRvRPRWlVqTONcnRmmtPMxNTC2elkHq7z+Lv/CmqTmP0gtgH4H3yF5LA6E6MkRFKN48hnWX9MuDs1/WjTh6jQ0GABEWKPOR52gGq8my1kzwhmLDVFcdP5/YWWc8/EfaFRg6L7Q8+ufWr3POQ00c3pjRR2R8eJCA7/650F8HcOA2Z2KI8Wr8Cz70EKCu3ggn+adqFBAaDpA7vJQeyeD0S73v9w023TmPtmab/7XjIxrKFErCeOqeMG/75jVsMV53Zspaf5dqRZua1c/aCIwhguzg6zKqxj9/8yYqrjZgNx2rfuXuiHDnxPEIfFKNEzFHlVi/s6hHt6Kq1lgn1iq5wt7pelPXle/TwD6sQvpTZXfV8CFcZoNrsaRMgeJMVdOLDLnpaNMSY8UJe89+gTfUgkBBFfEXRcH3sQTATquYUa0OYyoULk4hpCclBfVXexvwKGnv355KStkFfPffpcyd5Q40O/p5zd7aUMlh6f49Ozy+u51NQTolfBu0PK/3oYjh5SugNRkGCcEKOj2sUGLNCPVjlGib8eWtiAPtAdlgH/Ti7djypV/AHM5xESs69OUshRoB1Ba5Atx+atuWv9pR09dUYzi6F/1UQQ5N7NqYcubPaTV6auv+eBpNGmkJ306JYdXTtcrRHlT8+IZ2hGVEZCVt7xEiLoH4jJ7IyXwIZ1WwrXOdNbLqsHgV3J2LAY+BKk6g3r/YEyW2w635qZd2ZZDk/Yd2YSNeq8TEJR11S8E5uK43yrd4z9RYlbrYgDE7y1i9po5W822DjqQa3Kw3IX/BmRVjOwfI7yvnt8kLO2I9fOzQT62UbeRo9t5Q39ET84STUeRuaExrmcxej+jSbGc/hlsw2KTMFzX08tbFzvPSYdaAG1Pa8Ie7pZxnKY+BUw12Px1Br11Ff5qPln6LuSONby207IfE7QkyoCDUqmbK3kAAajVNPXAs85CHWHPbHxTh2hv58PEnYKMEELrfMXr6xueCxedp7er15D9kTsMKQFOJ3ACUE7absKkWC2GhT0PqjKB26ZRSUSXe8agBkbLphzcvB3hT6Euwo6u35H8AjnOR5GBoLqSRaxNUFmlJ+JnIew7E9GO1K0ipqwp4+zBYazsktDwu1meX+5+VC2uGub0jzf0+9IDRNOnWJ5UAr9N0vdLbwvO71HeniVViTubFidDFQNYOUlhXRIZ0bcMC34cEbs42gAmkLiGt1B4NaSuEbthTmYuzPHj8ZTOlFdqEFyJNfsSOen1ebf2z4OPxAc91sreFrHSdTBOudddy/kGIwJbx42nIF0ykfXjI3N82coymldgl+u/19WebND+zpNumfnD+Rl1Nf05fnpQKLY5aCR2yWCKu8Q78/r/menR+RjdRtmGo9fQLQE5wHiFR7cR2yq9oXa59SVOkNrM76hiAzuwAviuYK1GKNP0wJTttV7uhqrzQXrSnWDxKJtSz4Kr4Zc9zGrrw7CzLlrnWfX1FfZ0I7Nr8Z+AJaFOFHHRXd6C3nh+H+blQSCQil2MwApACmorNggHDl1IJe1b5WZuQC/wFYKnFSRfnGkj9g0dYVG4V5OsqEoEtKZzG3aa1Rm6OtTonM/qxYpzWv66TmB3dnP1T0lSylRTfpzRmlZ4fNkAhBPbg7T2Ab42APdaQFc7hiLzU43Y49KNvSOrydBqgp60oaS0KwJ4Tkx6DkTkAk/DbH737caGnGd/h5fYlR+P/IRi6BybDPmng8BpQm9KSrTnpHDm84/X6LWq5B0QRZlZZ6YKy1zgaVtzRe+mKEaQ4y93RK+oA+Nuase7R+PrF26IfXDE5GXYRkg1aL+S2ZrPClxFwhtflLvtPRajRVzEuVXhNoXU5ZFYxLIbrsD1srB9oPFaXzgEe5o1+WNY7uRzOIDB9WH36C/1zeE/h5M4mBy+b5MV3asqH3+ilo2yVMHyLSA6X6kU2tzZM/lGYbPleGlgXcWcQuIm3BzZpKBCDH9zVP7bP5N70HvX5dcg410VQqm+jD18frgs2TMOSlLrbc2B6xU3KklIFv4RaoLo8mq25I/03RWNXfq09wCZLU4OjyhriVT+gdkkW4h2HMd/oZs0zhvTq9JfnGlWvxwTD8o6TRSMeQq3VC8fNqeotXtv7ogGQhwB95CfIsDzaCEZ+fD8l812sqFu+oI546bLa59vv61FhKxTLs7GOKTV42h89V5n2LFBNNl6xPcXOVKJusBAITAcPY9nr7ecCRZIxMZk7NiXgyD/QDITJyjxEO9Hx34XnZ4r2dyfghPtwusIZIJq/reYQn8nuyCpny+ismLThTbjpsv7AkN+I8XldTf5j58mwionsdtaWGlQ2X3mUCYMrSZkmAMeiv8FconmQzk667gXjEWXRoq+MKqRvBOWUc9FquPPB36/LAlG90SjYdsfD63SUG2aO+RLWFyXgPxlL5YuyA+ccX4c2CkwL5dTO7pIjpdnu+FvmOK0UXqf8HWMtAEuQ+fWPGXuk4r2RsF8Up3UKLL33bTluN4MiWGjbWmxtIhdYI9Sd1M64MBv6juwgjPs3P61UsG42hD0FJFfq8eaCywZo2zUAJmZe+pyyMCH5rSDlaKuUT/1V1syPwlM6mkmrtM2QfZOJOkBUujnqVV4Hb5mn6k7cZFuF5kjZkoCjQpsuck7C0naFnQrF/XscrTe6xnk4N3RKE3BS4CZW4dhUWHWvhszXbRSLPyO8goqnc77FMBtKtw7+f4/6CL6ZSE0LT/lbMRZKy2yuFRYzz3g8QXJJ3czcM0u20H57kZRir18sLunVvaXhqm55AbDfN6b1TTsuI4q2Gr1xlNN8uinWo02hDrtnDfLgjkVsQMpRcNC5pJhzhXLdiBc+25dNc1pgQyrnrVen3zq8OhJeJ18Sb7HPU4Ag5N2N/aBLgp7ZOKP8HGcCqId5NobO7wMJaqOF/19wPHMMgeevHd3b4Im1xwflSOXMPIEzpGj6QjTNrX8kfdwR09sqSdP7YwzUffuE6FOSsrk4uNWlo3pyEDA0upwsY7s/5jkjchOQVJ+K4UpiPXJ47EKT7530Fd1GgvFVL+sy3Rf+VhtfF3tzQ1rev6qCHhO74eVnVBgBtistktv/94SrvaDWa1pOmfymNpNHiw9tXzdSVA/e8v/hKbXR4yK76zk02TCAXN0CVkrM3++Klgd3YnW3jIXu77pOkk/m6/KeyDc4LF7cEbygPbrhA+BughOKoe1ZeIhk2uiMhFwoas2PpD9zsnjYPI0JWAq+iXxKFRHvL/R9M+dlxgMM+swf5NlzT7NupqXST8NtcZCVB0TwjSX539s9E9jVV7SO7FAnXh+dli0z79FvULeeGEUXqwZT9LlfrI2jWIqer9DEeZBg8suE5hrtcxfol4FuY/JlzDBlbcp1U4X0Kg2b1Cl1GPWAiDfdPTVpc1BzgI8xw98qV7rVmoAn14WdVfblpkuIUrgrwbA0YN8f9X0ZOhNDLAGrq0II40yY6hgVS2FP3u+IwciQEP4t892W6eIRtP1VbSQplOeH2PGuP8HEQowId6XjuygEs0PYiNNcnl4vlK5mDWNxyQQA144herhlagRxbC8rfGpX0Wx3n9EaarQ1qbUULjZnYGGP1NSJgPdkuIl0DZFRVP6DoIZbp/vUNUGzkFDRf+cL47b+SXd6kxPdniSzKqzR8Tg7Co+W56P5DH0VzGtZMawTIAAA==";
+document.querySelectorAll("[data-avatar]").forEach(function(img){ img.src = AVATAR; });
+["favicon","apple-icon","bookmark-icon","pre-icon"].forEach(function(id){
+  var el = document.getElementById(id); if (el) el.href = AVATAR;
 });
-
-/* 文字内容 */
-document.getElementById("pixName").textContent = CONFIG.name;
-document.getElementById("subTitle").textContent = CONFIG.title;
-document.getElementById("motto").textContent = CONFIG.motto;
-document.getElementById("stats").textContent = CONFIG.stats;
-document.title = CONFIG.name + " · 像素小站";
-
-/* 跑马灯：两份相同内容才能无缝循环 */
-const mqInner = document.getElementById("mqInner");
-for (let i = 0; i < 2; i++){
-  const s = document.createElement("span");
-  s.className = "mq-text";
-  s.textContent = CONFIG.marquee;
-  if (i === 1) s.setAttribute("aria-hidden", "true");
-  mqInner.appendChild(s);
-}
-
-/* 技能条 */
-const skillsBox = document.getElementById("skills");
-CONFIG.skills.forEach(sk => {
-  const item = document.createElement("div");
-  item.className = "pskill";
-
-  const icon = document.createElement("div");
-  icon.className = "picon";
-  const pat = ICONS[sk.icon] || ICONS.star;
-  const col = ICON_COLOR[sk.icon] || "#ffd94a";
-  let html = "";
-  for (const row of pat) for (const ch of row)
-    html += ch === "#" ? '<i style="background:' + col + '"></i>' : "<i></i>";
-  icon.innerHTML = html;
-
-  const name = document.createElement("span");
-  name.className = "pname";
-  name.textContent = sk.name;
-
-  item.appendChild(icon);
-  item.appendChild(name);
-  skillsBox.appendChild(item);
-});
-
-/* ============================================================
-   ⑤ 交互：眨眼 / 爆炸 / 8-bit 音效
-   ============================================================ */
-let blinkTimer = null;
-function blink(){
-  const closed = FACE.map(r => r.split(""));
-  EYE_ROWS.forEach(y => {
-    for (let x = 0; x < 16; x++) if ("EP".includes(closed[y][x])) closed[y][x] = "S";
-  });
-  renderFace(closed.map(r => r.join("")));
-  clearTimeout(blinkTimer);
-  blinkTimer = setTimeout(() => renderFace(FACE), 170);
-}
-setInterval(blink, 3800);
-document.getElementById("blinkBtn").addEventListener("click", blink);
-avatarBox.addEventListener("click", blink);
-
-/* 8-bit 方波音效（首次交互后才创建，避免浏览器告警） */
-let audioCtx = null;
-function beep(freq, dur, type){
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type || "square";
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(.06, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + dur);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur);
-  } catch (e) { /* 静默降级：没声音也不影响页面 */ }
-}
-
-/* 像素爆炸：从元素中心甩出 34 个方块 */
-const PX_COLORS = ["#ffd94a","#7ef29a","#7ad7ff","#ff9db4","#ff6b8a","#c9a3ff"];
-function explode(el){
-  const r = el.getBoundingClientRect();
-  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  for (let i = 0; i < 34; i++){
-    const p = document.createElement("i");
-    p.className = "px";
-    p.style.left = cx + "px";
-    p.style.top = cy + "px";
-    p.style.background = PX_COLORS[i % PX_COLORS.length];
-    const a = Math.random() * Math.PI * 2, sp = 45 + Math.random() * 95;
-    p.style.setProperty("--vx", (Math.cos(a) * sp) + "px");
-    p.style.setProperty("--vy", (Math.sin(a) * sp - 50) + "px");
-    p.style.setProperty("--rt", (Math.random() * 360) + "deg");
-    p.style.setProperty("--ps", (4 + Math.random() * 7) + "px");
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 900);
-  }
-  beep(880, .12, "square");
-  setTimeout(() => beep(520, .1, "square"), 90);
-}
-
-const boomBtn = document.getElementById("boomBtn");
-boomBtn.addEventListener("click", function(){ explode(this); });
-
-/* 键盘彩蛋：按 B 原地爆炸，按 K 眨眼 */
-document.addEventListener("keydown", e => {
-  if (e.key === "b" || e.key === "B") explode(boomBtn);
-  if (e.key === "k" || e.key === "K") blink();
-});
+var menuButton = document.getElementById("nav-menu");
+menuButton.addEventListener("click", function(){
+  if (document.getElementById("body").classList.contains("show-menu")) heoWeb.hideMenu();
+  else heoWeb.showMenu();
+}, false);
+document.querySelector(".menu-list").addEventListener("click", function(){ heoWeb.hideMenu(); });
+document.querySelector(".menu-list").addEventListener("wheel", function(e){ e.preventDefault(); });
 </script>
-</body>
+
 </html>
