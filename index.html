@@ -1,292 +1,221 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>布点的主页 - 记录技术折腾与生活点滴</title>
-  <link rel="stylesheet" href="style.css">
-  <link id="favicon" rel="icon" type="image/webp" href="">
-  <link id="apple-icon" rel="apple-touch-icon" href="">
-  <meta name="apple-mobile-web-app-title" content="布点">
-  <link id="bookmark-icon" rel="bookmark" href="">
-  <link id="pre-icon" rel="apple-touch-icon-precomposed" sizes="180x180" href="">
-  <meta name="description" content="布点的个人主页：记录技术折腾、实用教程与生活感悟，分享好玩的互联网项目与开源工具。">
-  <meta name="theme-color" content="#1C1C1F">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>布点 · 个人主页</title>
+<meta name="description" content="布点的个人主页：一个爱折腾的采购员，记录 Linux 自建服务、博客搭建、数码好物与生活日常。">
+<meta name="theme-color" content="#FAF6EF">
+<link id="favicon" rel="icon" type="image/webp" href="data:image/webp;base64,UklGRswDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSFgAAAABcBywbdxg/6WZpK1EsvcvIiYAp4Y0ah2SOSC7S1GLwgbFVypcqHKk0oFqn0bFd1T9FlT+BvT3po03QBdvgSbu9/A0tDDtYN7ANsc+hTOD2YffRXZH4wQnVlA4IE4DAACwDgCdASowADAAPm0qkEWkIqGY6zYAQAbEsgBWGUIICz1Ba/34Ee3T58zTVd6An0HK37QQE4jTsbswzSlSc0vx+/VvsFrtuekCHHpmIxuRPIbKy+8xV/PKDZspR0Le2aqib3mZAh9zBW79GYprUHw2eFut4EnlV6gw4dL7lwQA/v4VkcPXcLSW05YH0tX9GPgT4VuChpBRBQN3b6pShmpqoRZj3swhjfgpmMws3dKlrwREVvKLykDImjV7JfLPofdBiOcqABfg8ZyoVoaM8CJuDSYKmuPGIUSfaFyBb98LLGBWhnRn5tDvBW+YB9M8pBWBPyJADpPiKWlW5zWfvXLLWXVWXUiNGN8f/jDT5URmVQtg7x5EYkXUl2uvWQJkVmM9E5a7HOHU/uzLcm/a7zXgwbupfKLUpvfiZ/XwEBKRFT/F5YJQZx1da9H/xrJjgmXsY5WE1D6Rl/IZAI2s4CoWjA+kmcHEIr/ecuSe/bR3RfaPeoVewx/ZaX5jwLZuuix/Qlw2SFnuK94zC/Aa2Zou7A/hLh6+PTmTAqBJVlbYU5nYehajSXnIj2ZfDXCbd8jaT6cNAq4oRsyM/K7ZUbSyqvd1p9uzInw9T3YX/cyNyXKuEruUiPHl+Bx4PF33qmSWIzU4dI0yZvxbqITYb4jCUi0Vv+bhGy9BHshbXkVs/K2cq6PCf/O37VnUtQXU4FxONsP1pto2/PdjGz4TWzRMO96pfN10UnwVm1E3wabj+2MVjPl7MKhR3BswuOAfurV+aayZz6rXTz2hKdijSw6vgFGcBS41ftfjstIeZ2A2M/IdgWSSXhkzx1yN9HfrZ3HrxD0zM4S3MdB7BW/JNIByJEH1saEn1D4bcz2m/BW03Hu76Wljej6KKDAY/dBYnv0WSncDhQZZzabpmsSX/KeMmIhv7wh+5XzDdR2GvuvFFq/pmN+no+EGVx2XuMUYwi2uX5rnisOKEpuUZR5rsBnCZqVDqaeh1zEg7eqsvNU/W2QlP8nI1ujgglTgd8tOiyO+GYwxHduFASe7bq5ULbv6a3h7W787CtTmshbzeAgDt/7oPVpPPyTp4ZlMO6bWqCj5UaKM9a/GAJpnFxRUzNA4zOibUjTssIpxXhOAAAA=">
+<link rel="apple-touch-icon" href="data:image/webp;base64,UklGRswDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSFgAAAABcBywbdxg/6WZpK1EsvcvIiYAp4Y0ah2SOSC7S1GLwgbFVypcqHKk0oFqn0bFd1T9FlT+BvT3po03QBdvgSbu9/A0tDDtYN7ANsc+hTOD2YffRXZH4wQnVlA4IE4DAACwDgCdASowADAAPm0qkEWkIqGY6zYAQAbEsgBWGUIICz1Ba/34Ee3T58zTVd6An0HK37QQE4jTsbswzSlSc0vx+/VvsFrtuekCHHpmIxuRPIbKy+8xV/PKDZspR0Le2aqib3mZAh9zBW79GYprUHw2eFut4EnlV6gw4dL7lwQA/v4VkcPXcLSW05YH0tX9GPgT4VuChpBRBQN3b6pShmpqoRZj3swhjfgpmMws3dKlrwREVvKLykDImjV7JfLPofdBiOcqABfg8ZyoVoaM8CJuDSYKmuPGIUSfaFyBb98LLGBWhnRn5tDvBW+YB9M8pBWBPyJADpPiKWlW5zWfvXLLWXVWXUiNGN8f/jDT5URmVQtg7x5EYkXUl2uvWQJkVmM9E5a7HOHU/uzLcm/a7zXgwbupfKLUpvfiZ/XwEBKRFT/F5YJQZx1da9H/xrJjgmXsY5WE1D6Rl/IZAI2s4CoWjA+kmcHEIr/ecuSe/bR3RfaPeoVewx/ZaX5jwLZuuix/Qlw2SFnuK94zC/Aa2Zou7A/hLh6+PTmTAqBJVlbYU5nYehajSXnIj2ZfDXCbd8jaT6cNAq4oRsyM/K7ZUbSyqvd1p9uzInw9T3YX/cyNyXKuEruUiPHl+Bx4PF33qmSWIzU4dI0yZvxbqITYb4jCUi0Vv+bhGy9BHshbXkVs/K2cq6PCf/O37VnUtQXU4FxONsP1pto2/PdjGz4TWzRMO96pfN10UnwVm1E3wabj+2MVjPl7MKhR3BswuOAfurV+aayZz6rXTz2hKdijSw6vgFGcBS41ftfjstIeZ2A2M/IdgWSSXhkzx1yN9HfrZ3HrxD0zM4S3MdB7BW/JNIByJEH1saEn1D4bcz2m/BW03Hu76Wljej6KKDAY/dBYnv0WSncDhQZZzabpmsSX/KeMmIhv7wh+5XzDdR2GvuvFFq/pmN+no+EGVx2XuMUYwi2uX5rnisOKEpuUZR5rsBnCZqVDqaeh1zEg7eqsvNU/W2QlP8nI1ujgglTgd8tOiyO+GYwxHduFASe7bq5ULbv6a3h7W787CtTmshbzeAgDt/7oPVpPPyTp4ZlMO6bWqCj5UaKM9a/GAJpnFxRUzNA4zOibUjTssIpxXhOAAAA=">
+<link rel="stylesheet" href="style.css">
 </head>
+<body>
 
-<body id="body">
-  <div class="nav">
-    <div class="nav-content">
-      <div class="nav-left">
-        <a href="javascript:scrollToTopWithAnimation()" class="site-logo">
-          <img data-avatar="1" src="" alt="logo" class="site-logo-img">
-          <span class="site-name">布点</span>
-        </a>
-      </div>
-      <div class="nav-center">
-        <a href="javascript:heoWeb.scrollTo('about');" class="nav-item">关于</a>
-        <a href="javascript:heoWeb.scrollTo('blog');" class="nav-item">博客</a>
-        <a href="javascript:heoWeb.scrollTo('media');" class="nav-item">媒体</a>
-        <a href="javascript:heoWeb.scrollTo('social');" class="nav-item">社交</a>
-      </div>
-      <div class="nav-right">
-        <a href="javascript:heoWeb.scrollTo('blog');" class="nav-item">博客</a>
-        <a class="nav-menu" id="nav-menu" aria-label="菜单">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
+<!-- ===== 左侧胶囊导航 ===== -->
+<nav class="pill-nav" aria-label="页面导航">
+<a href="#home" class="active" data-nav="home" aria-label="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+<a href="#about" data-nav="about" aria-label="关于"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21"/></svg></a>
+<a href="#skills" data-nav="skills" aria-label="技能"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 12 4l9.5 4.5L12 13 2.5 8.5Z"/><path d="M6.5 10.8V16c0 1.9 2.5 3.4 5.5 3.4s5.5-1.5 5.5-3.4v-5.2"/></svg></a>
+<a href="#road" data-nav="road" aria-label="折腾路线"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></svg></a>
+<a href="#work" data-nav="work" aria-label="作品与站点"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"/><path d="M15.5 9h1.5M15.5 13h1.5M15.5 17h1.5"/></svg></a>
+<a href="#contact" data-nav="contact" aria-label="联系"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg></a>
+</nav>
 
-  <div class="menu-list" id="menu-list">
-    <a href="javascript:heoWeb.scrollTo('about');" class="nav-item">关于</a>
-    <a href="javascript:heoWeb.scrollTo('blog');" class="nav-item">博客</a>
-    <a href="javascript:heoWeb.scrollTo('media');" class="nav-item">媒体</a>
-    <a href="javascript:heoWeb.scrollTo('social');" class="nav-item">社交</a>
-  </div>
+<!-- ===== 右侧深色侧栏 ===== -->
+<aside class="side">
+<div class="side-avatar"><img src="data:image/webp;base64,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" alt="布点的头像"></div>
+<h1 class="side-name">布点</h1>
+<p class="side-bio">一个爱折腾的采购员。记录 Linux 自建服务、博客搭建、数码好物与生活日常。</p>
 
-  <div class="first-stack need-padding">
-    <div class="left-Introduce">
-      <div class="title-group">
-        <span class="title">布点</span>
-        <span class="title">BUDIAN</span>
-      </div>
-      <div class="discription">
-        <span class="discription-text">记录<span class="inline-word">技术折腾，</span><br>分享<span class="inline-word">实用干货。</span></span>
-      </div>
-      <div class="first-stack-links">
-        <a href="javascript:heoWeb.scrollTo('about');" class="about-button">了解更多</a>
-        <a href="https://github.com/dacong521" target="_blank" rel="noopener" class="about-button social-button" title="GitHub" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
-          </svg>
-        </a>
-        <a href="#" class="about-button social-button" title="邮箱" aria-label="邮箱">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <path d="m22 7-10 6L2 7"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-    <a href="javascript:heoWeb.scrollTo('about');" class="right-stack">
-      <img class="banner-img" data-avatar="1" src="" alt="布点的头像" title="布点的头像">
-    </a>
-  </div>
+<div class="side-social">
+<a href="https://github.com/dacong521" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+<a href="https://blog.budian.top/" target="_blank" rel="noopener" aria-label="博客"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h10M4 19h13"/></svg></a>
+<a href="#contact" aria-label="联系"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg></a>
+<a href="#work" aria-label="作品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"/></svg></a>
+</div>
 
-  <div class="avatar-discription" id="about">
-    <span class="avatar-discription-text">“你好，我是布点。这个页面用来记录我的技术折腾、实用教程与生活感悟：从 Linux 自建服务、博客搭建到日常好物，想到什么就记什么。愿这些经验与见解能为你带来一点帮助和启发——我始终相信，分享本身就是一种成长。”</span>
-    <img class="avatar-image" data-avatar="1" src="" alt="布点的头像">
-    <span class="avatar-name">布点</span>
-    <span class="avatar-title">热爱折腾的采购员 · 博客作者</span>
-  </div>
+<div class="side-links">
+<h3>快速入口</h3>
+<ul>
+<li><a href="https://blog.budian.top/" target="_blank" rel="noopener"><span>博客</span><span class="tag">BLOG</span></a></li>
+<li><a href="https://github.com/dacong521" target="_blank" rel="noopener"><span>GitHub</span><span class="tag">CODE</span></a></li>
+<li><a href="#work"><span>作品与站点</span><span class="tag">WORK</span></a></li>
+<li><a href="#contact"><span>联系我</span><span class="tag">HI</span></a></li>
+</ul>
+</div>
 
-  <div class="product-banner" id="blog" style="background-image: linear-gradient(180deg, #830FC1 0%, #3D00A0 100%);">
-    <div class="banner-info need-padding">
-      <span class="tips">BUDIAN | BLOG</span>
-      <span class="title">发现好工具<span class="punctuation">，</span><br>学点新技术<span class="punctuation">。</span></span>
-      <div class="banner-discription-group">
-        <span class="description">精选并亲测每一款<span class="inline-word">工具<span class="punctuation">，</span></span></span>
-        <span class="description">让你与高效、有趣的利器<span class="inline-word">不期而遇<span class="punctuation">。</span></span></span>
-      </div>
-      <div class="link-group">
-        <a class="primary-button" href="https://blog.budian.top/" target="_blank" rel="noopener">访问博客</a>
-        <a class="second-link" href="javascript:heoWeb.scrollTo('about');">关于博客</a>
-      </div>
-    </div>
-    <div class="banner-pic">
-      <img class="banner-pic-img" data-avatar="1" src="" alt="博客横幅图" loading="lazy">
-    </div>
-  </div>
+<a class="side-cta" href="https://blog.budian.top/" target="_blank" rel="noopener"><span>访问博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
 
-  <div class="product-group need-padding" id="media">
-    <h2 class="group-title">媒体</h2>
-    <span class="group-description">在各个平台记录生活与折腾，欢迎来找我玩。</span>
-    <div class="group-items">
+<div class="side-foot"><span>布点 · BUDIAN</span><br><span>© 2026 保留所有权利</span></div>
+</aside>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="https://blog.budian.top/" target="_blank" rel="noopener">
-          <img class="group-item-icon-img" data-avatar="1" src="" alt="博客图标" title="博客" loading="lazy">
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="https://blog.budian.top/" target="_blank" rel="noopener">博客<sup class="hot">热门</sup></a>
-            <a class="discription" href="https://blog.budian.top/" target="_blank" rel="noopener">记录技术折腾与生活点滴</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="https://blog.budian.top/" target="_blank" rel="noopener">访问</a>
-          </div>
-        </div>
-      </div>
+<!-- ===== 主内容区 ===== -->
+<main class="main">
 
-      <div class="group-item">
-        <a class="group-item-icon" href="https://github.com/dacong521" target="_blank" rel="noopener">
-          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path fill="#1C1C1F" d="M512 64C264.6 64 64 264.6 64 512c0 197.4 129 364.6 309.4 425.2 22.8 4.2 31.2-9.9 31.2-22.1 0-10.9-.4-47.1-.6-85.6-125.2 27.3-151.7-54.1-151.7-54.1-20.8-52.6-50.7-66.6-50.7-66.6-41.5-28.4 3.1-27.8 3.1-27.8 45.8 3.2 69.9 47.1 69.9 47.1 40.8 69.8 106.9 49.7 133 37.9 4.1-29.5 16-49.7 29.1-61.1-100.1-11.4-205.4-50.1-205.4-222.6 0-49.3 17.6-89.5 46.4-121.1-4.7-11.4-20.4-57.3 4.4-119.5 0 0 38.5-12.3 126.2 46.9 36.6-10.2 75.8-15.3 114.8-15.5 39 .2 78.2 5.3 114.8 15.5 87.7-59.2 126.2-46.9 126.2-46.9 24.8 62.2 9.1 108.1 4.4 119.5 28.8 31.6 46.4 71.8 46.4 121.1 0 172.9-105.5 211.1-205.8 222.4 16.2 14.1 30.7 41.6 30.7 83.9 0 60.6-.5 109.4-.5 124.3 0 12.3 8.2 26.5 31.4 22C831.2 876.4 960 709.2 960 512 960 264.6 759.4 64 512 64z"/></svg>
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="https://github.com/dacong521" target="_blank" rel="noopener">GitHub</a>
-            <a class="discription" href="https://github.com/dacong521" target="_blank" rel="noopener">收藏与分享好玩的开源项目</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="https://github.com/dacong521" target="_blank" rel="noopener">访问</a>
-          </div>
-        </div>
-      </div>
+<section class="hero" id="home">
+<div class="wrap">
+<span class="hero-kicker"><i></i>HELLO, 我是布点</span>
+<h1>爱折腾的<br><em>采购员</em>与写作者</h1>
+<p class="lead">白天做原材料统计，晚上折腾 Linux、博客和一堆自建服务。把踩过的坑记下来，也把好用的工具分享出去。</p>
+<div class="hero-actions">
+<a class="btn-primary" href="https://blog.budian.top/" target="_blank" rel="noopener"><span>去博客看看</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+<a class="btn-ghost" href="#about"><span>先认识一下我</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m5 13 7 7 7-7"/></svg></a>
+</div>
+</div>
+</section>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="#">
-          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M512 512m-448 0a448 448 0 1 0 896 0 448 448 0 1 0-896 0Z" fill="#608BE9"></path><path d="M192 302m32 0l576 0q32 0 32 32l0 356q0 32-32 32l-576 0q-32 0-32-32l0-356q0-32 32-32Z" fill="#EAEDF5"></path><path d="M224 722h576c17.673 0 32-14.327 32-32v-58C660.96 493.333 554.294 424 512 424c-42.294 0-148.96 69.333-320 208v58c0 17.673 14.327 32 32 32z" fill="#CCDAF7"></path><path d="M224 302h576c17.673 0 32 14.327 32 32v58C651.35 517.333 544.683 580 512 580c-32.683 0-139.35-62.667-320-188v-58c0-17.673 14.327-32 32-32z" fill="#FFFFFF"></path></svg>
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="#">邮箱</a>
-            <a class="discription" href="#">欢迎来信交流与合作</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="#">写信</a>
-          </div>
-        </div>
-      </div>
+<section class="blk reveal" id="about">
+<div class="wrap">
+<p class="sec-num">01 — ABOUT</p>
+<h2 class="sec-title">关于我</h2>
+<p class="body">你好，我是布点。本职是采购员，负责原材料统计，日常和表格、数据打交道；业余时间更喜欢折腾电脑：从 Debian 桌面、Docker 与 1Panel，到 Hexo / VitePress 博客和各种自建服务。</p>
+<p class="body">我习惯把过程写下来——哪个命令踩了坑、哪套配置能长期跑，都会整理成能照着做的步骤。这个主页用来放我的出口：博客、代码、还有正在折腾的东西。</p>
+<div class="info-block">
+<h3 class="sub">基本信息</h3>
+<dl class="info-list">
+<div><dt>职业</dt><dd>采购员 · 原材料统计</dd></div>
+<div><dt>常写主题</dt><dd>Linux / 自建服务 / 博客搭建</dd></div>
+<div><dt>家乡</dt><dd>陕西 · 渭南</dd></div>
+<div><dt>现居</dt><dd>上海</dd></div>
+<div><dt>博客</dt><dd><a href="https://blog.budian.top/" target="_blank" rel="noopener">blog.budian.top</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/dacong521" target="_blank" rel="noopener">@dacong521</a></dd></div>
+</dl>
+</div>
+</div>
+</section>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="#">
-          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#4EDD92"></path><path d="M706.56 249.6H422.4c-56.32 0-101.12 39.68-101.12 88.32v43.52c3.84-1.28 7.68-1.28 11.52-1.28 38.4-2.56 81.92-3.84 120.32 8.96 62.72-2.56 124.16 1.28 185.6 17.92 93.44 24.32 80.64 112.64 80.64 195.84 49.92-5.12 89.6-42.24 89.6-87.04V337.92c-1.28-48.64-46.08-88.32-102.4-88.32z" fill="#FFFFFF" opacity=".5"></path><path d="M632.32 335.36h-307.2c-60.16 0-110.08 49.92-110.08 110.08v218.88c0 60.16 49.92 110.08 110.08 110.08h307.2c60.16 0 110.08-49.92 110.08-110.08V445.44c0-60.16-49.92-110.08-110.08-110.08z m-208.64 101.12h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m-98.56 0h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m307.2 250.88h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76s-8.96 21.76-21.76 21.76z m0-110.08h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76 0 11.52-8.96 21.76-21.76 21.76z" fill="#FFFFFF"></path></svg>
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="#">留言板</a>
-            <a class="discription" href="#">有什么想对我说的？</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="#">留爪</a>
-          </div>
-        </div>
-      </div>
+<section class="blk reveal" id="doing">
+<div class="wrap">
+<p class="sec-num">02 — WHAT I DO</p>
+<h2 class="sec-title">我在做的事</h2>
+<div class="svc-grid">
+<div class="svc">
+<span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+<div><h4>自建服务</h4><p>在 Debian 上跑 Docker、1Panel，做 NAS、媒体库和文件共享，能内网跑起来就不上云。</p><a class="more" href="https://blog.budian.top/" target="_blank" rel="noopener">看搭建记录</a></div>
+</div>
+<div class="svc">
+<span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"/></svg></span>
+<div><h4>写博客</h4><p>把操作步骤、报错排查和配置细节写成可复现的教程，重点是「照着做能跑通」。</p><a class="more" href="https://blog.budian.top/" target="_blank" rel="noopener">去读文章</a></div>
+</div>
+<div class="svc">
+<span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a3 3 0 0 1-4.2-4.2Z"/><path d="m14.5 6.5 3-3 2.9 2.9-3 3"/></svg></span>
+<div><h4>工具与数码</h4><p>折腾软件和硬件：Linux 桌面、电视与手机刷机、墨水屏、路由器，能拆就拆。</p><a class="more" href="https://blog.budian.top/" target="_blank" rel="noopener">看折腾清单</a></div>
+</div>
+<div class="svc">
+<span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9.5"/><path d="M9.3 19V5"/><path d="M14.7 19v-6.5"/><path d="M20 19V7.5"/></svg></span>
+<div><h4>数据与表格</h4><p>本职做原材料统计，习惯用表格把数字理清：比价、台账、汇总，能自动就不手填。</p><a class="more" href="#contact">聊聊工作流</a></div>
+</div>
+</div>
+</div>
+</section>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="#">
-          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M0 512a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#85C2FF"></path><path d="M605.7984 474.760533l-0.682667-1.570133c-0.1024-0.1024-0.1024-0.170667-0.2048-0.341333a35.6352 35.6352 0 1 0-63.3856 32.426666c9.898667 22.357333 5.563733 49.5616-12.6976 67.925334L433.186133 669.013333a60.928 60.928 0 0 1-86.084266 0 60.928 60.928 0 0 1 0-86.084266l35.6352-35.669334-0.238934-0.238933a35.601067 35.601067 0 1 0-49.5616-50.858667l-0.1024-0.1024-36.352 36.352a132.164267 132.164267 0 0 0 0 186.948267 132.164267 132.164267 0 0 0 186.948267 0l95.914667-95.914667a132.232533 132.232533 0 0 0 26.453333-148.6848z" fill="#FFFFFF"></path><path d="M731.4432 292.317867a132.164267 132.164267 0 0 0-186.948267 0l-95.914666 95.914666a132.232533 132.232533 0 0 0-26.5216 148.616534l0.682666 1.536c0.1024 0.1024 0.1024 0.2048 0.170667 0.341333a35.6352 35.6352 0 1 0 63.3856-32.426667 61.303467 61.303467 0 0 1 12.6976-67.925333l95.744-95.709867a60.928 60.928 0 0 1 86.084267 0 60.928 60.928 0 0 1 0 86.084267l-35.6352 35.6352 0.238933 0.273067a35.601067 35.601067 0 1 0 49.595733 50.858666l0.068267 0.1024 36.352-36.352a132.3008 132.3008 0 0 0 0-186.948266z" fill="#FFFFFF"></path></svg>
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="#">友情链接</a>
-            <a class="discription" href="#">与我志同道合的有趣灵魂</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="#">交换</a>
-          </div>
-        </div>
-      </div>
+<section class="blk reveal" id="skills">
+<div class="wrap">
+<p class="sec-num">03 — SKILLS</p>
+<h2 class="sec-title">技能</h2>
+<div class="skill"><div class="skill-top"><span class="s-name">Linux / Debian 运维</span><span class="s-val">熟练</span></div><div class="bar"><span data-w="88"></span></div></div>
+<div class="skill"><div class="skill-top"><span class="s-name">Docker / 1Panel</span><span class="s-val">熟练</span></div><div class="bar"><span data-w="82"></span></div></div>
+<div class="skill"><div class="skill-top"><span class="s-name">Hexo / VitePress 博客搭建</span><span class="s-val">熟练</span></div><div class="bar"><span data-w="86"></span></div></div>
+<div class="skill"><div class="skill-top"><span class="s-name">Git 与项目托管</span><span class="s-val">常用</span></div><div class="bar"><span data-w="74"></span></div></div>
+<div class="skill"><div class="skill-top"><span class="s-name">Samba / Jellyfin / OpenList</span><span class="s-val">常用</span></div><div class="bar"><span data-w="70"></span></div></div>
+<div class="skill"><div class="skill-top"><span class="s-name">Excel 数据统计与比价</span><span class="s-val">本职工作</span></div><div class="bar"><span data-w="80"></span></div></div>
+</div>
+</section>
 
-    </div>
-  </div>
+<section class="blk reveal" id="road">
+<div class="wrap">
+<p class="sec-num">04 — JOURNEY</p>
+<h2 class="sec-title">折腾路线</h2>
+<div class="road">
+<div class="road-item"><p class="road-meta">系统 · 从 Windows 到 Debian</p><h4>把主力机换成 Linux</h4><p>笔记本装了 Debian 12，日常办公、写代码和看视频都在上面完成，顺手把输入法、字体和常用软件都调顺了。</p></div>
+<div class="road-item"><p class="road-meta">博客 · Hexo 到 VitePress</p><h4>折腾不止一套博客</h4><p>先是 Hexo 配多个主题（Stellar / OneBlog / Cactus），后来试 VitePress，评论系统接了 Twikoo + MongoDB。</p></div>
+<div class="road-item"><p class="road-meta">服务 · 内网自建</p><h4>把服务搬回自己家</h4><p>用 1Panel 管容器，Samba 做共享，Jellyfin 与 OpenList 管媒体和文件，域名走 Cloudflare 解析与隧道。</p></div>
+</div>
+</div>
+</section>
 
-  <div class="product-group need-padding" id="social">
-    <h2 class="group-title">社交</h2>
-    <span class="group-description">在数字世界里，建立真实的连接。</span>
-    <div class="group-items">
+<section class="blk reveal" id="work">
+<div class="wrap">
+<p class="sec-num">05 — WORK</p>
+<h2 class="sec-title">作品与站点</h2>
+<div class="work-grid">
+<a class="work" href="https://blog.budian.top/" target="_blank" rel="noopener">
+<div class="work-cover c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"/><path d="M15.5 9h1.5M15.5 13h1.5"/></svg></div>
+<p class="work-meta">站点 · <b>博客</b></p>
+<h4>布点的博客：技术折腾与生活记录</h4>
+</a>
+<a class="work" href="https://github.com/dacong521" target="_blank" rel="noopener">
+<div class="work-cover c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></div>
+<p class="work-meta">代码 · <b>GitHub</b></p>
+<h4>dacong521：配置、脚本与主页源码</h4>
+</a>
+<a class="work" href="#home">
+<div class="work-cover c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h6"/><path d="M7 16.5h4"/></svg></div>
+<p class="work-meta">页面 · <b>本主页</b></p>
+<h4>你现在看的这一页</h4>
+</a>
+<a class="work" href="https://github.com/dacong521/pixel-homepage" target="_blank" rel="noopener">
+<div class="work-cover c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v13"/><path d="M4 20h16"/><path d="M8 8h8M8 12h5"/></svg></div>
+<p class="work-meta">开源 · <b>主页源码</b></p>
+<h4>pixel-homepage：本页源码仓库</h4>
+</a>
+</div>
+</div>
+</section>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="#">
-          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M0 512a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#85C2FF"></path><path d="M605.7984 474.760533l-0.682667-1.570133c-0.1024-0.1024-0.1024-0.170667-0.2048-0.341333a35.6352 35.6352 0 1 0-63.3856 32.426666c9.898667 22.357333 5.563733 49.5616-12.6976 67.925334L433.186133 669.013333a60.928 60.928 0 0 1-86.084266 0 60.928 60.928 0 0 1 0-86.084266l35.6352-35.669334-0.238934-0.238933a35.601067 35.601067 0 1 0-49.5616-50.858667l-0.1024-0.1024-36.352 36.352a132.164267 132.164267 0 0 0 0 186.948267 132.164267 132.164267 0 0 0 186.948267 0l95.914667-95.914667a132.232533 132.232533 0 0 0 26.453333-148.6848z" fill="#FFFFFF"></path><path d="M731.4432 292.317867a132.164267 132.164267 0 0 0-186.948267 0l-95.914666 95.914666a132.232533 132.232533 0 0 0-26.5216 148.616534l0.682666 1.536c0.1024 0.1024 0.1024 0.2048 0.170667 0.341333a35.6352 35.6352 0 1 0 63.3856-32.426667 61.303467 61.303467 0 0 1 12.6976-67.925333l95.744-95.709867a60.928 60.928 0 0 1 86.084267 0 60.928 60.928 0 0 1 0 86.084267l-35.6352 35.6352 0.238933 0.273067a35.601067 35.601067 0 1 0 49.595733 50.858666l0.068267 0.1024 36.352-36.352a132.3008 132.3008 0 0 0 0-186.948266z" fill="#FFFFFF"></path></svg>
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="#">友情链接</a>
-            <a class="discription" href="#">与我志同道合的有趣灵魂。</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="#">交换</a>
-          </div>
-        </div>
-      </div>
+<section class="blk reveal" id="blog">
+<div class="wrap">
+<p class="sec-num">06 — WRITING</p>
+<h2 class="sec-title">最近在写</h2>
+<div class="post">
+<div><p class="post-meta">专题 · <b>Linux</b></p><h4>Debian 12 上的日常配置</h4><p>换源、装驱动、调输入法，把一台笔电调成能长期干活的主力机。</p></div>
+<a class="go" href="https://blog.budian.top/" target="_blank" rel="noopener">去读<span>→</span></a>
+</div>
+<div class="post">
+<div><p class="post-meta">专题 · <b>博客</b></p><h4>Hexo 与 VitePress 的取舍</h4><p>多主题怎么选、评论系统怎么接、部署到哪一步最省心。</p></div>
+<a class="go" href="https://blog.budian.top/" target="_blank" rel="noopener">去读<span>→</span></a>
+</div>
+<div class="post">
+<div><p class="post-meta">专题 · <b>自建服务</b></p><h4>1Panel、Samba 与媒体库</h4><p>把容器、共享和影音库放到一台机器上，出门也能访问。</p></div>
+<a class="go" href="https://blog.budian.top/" target="_blank" rel="noopener">去读<span>→</span></a>
+</div>
+</div>
+</section>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="#">
-          <svg class="group-item-icon-img" viewBox="0 0 1024 1024" width="100" height="100" aria-hidden="true"><path d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z" fill="#4EDD92"></path><path d="M706.56 249.6H422.4c-56.32 0-101.12 39.68-101.12 88.32v43.52c3.84-1.28 7.68-1.28 11.52-1.28 38.4-2.56 81.92-3.84 120.32 8.96 62.72-2.56 124.16 1.28 185.6 17.92 93.44 24.32 80.64 112.64 80.64 195.84 49.92-5.12 89.6-42.24 89.6-87.04V337.92c-1.28-48.64-46.08-88.32-102.4-88.32z" fill="#FFFFFF" opacity=".5"></path><path d="M632.32 335.36h-307.2c-60.16 0-110.08 49.92-110.08 110.08v218.88c0 60.16 49.92 110.08 110.08 110.08h307.2c60.16 0 110.08-49.92 110.08-110.08V445.44c0-60.16-49.92-110.08-110.08-110.08z m-208.64 101.12h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m-98.56 0h21.76c11.52 0 21.76 10.24 21.76 21.76s-10.24 21.76-21.76 21.76h-21.76c-11.52 0-21.76-10.24-21.76-21.76 0-12.8 10.24-21.76 21.76-21.76z m307.2 250.88h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76s-8.96 21.76-21.76 21.76z m0-110.08h-307.2c-11.52 0-21.76-10.24-21.76-21.76s10.24-21.76 21.76-21.76h307.2c11.52 0 21.76 10.24 21.76 21.76 0 11.52-8.96 21.76-21.76 21.76z" fill="#FFFFFF"></path></svg>
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="#">留言板</a>
-            <a class="discription" href="#">有什么想对我说的？</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="#">留爪</a>
-          </div>
-        </div>
-      </div>
+<section class="blk reveal" id="contact">
+<div class="wrap">
+<p class="sec-num">07 — CONTACT</p>
+<h2 class="sec-title">联系</h2>
+<p class="body">想聊技术、交换友链，或者只是想说句话，都可以找我。</p>
+<div class="contact-boxes">
+<a class="cbox" href="https://blog.budian.top/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h13"/></svg><span>博客留言</span></a>
+<a class="cbox" href="https://github.com/dacong521" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
+<a class="cbox" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>中国 · 上海</span></a>
+</div>
+<h3 class="sub">给我留言</h3>
+<form class="form-grid" id="msg-form" novalidate>
+<div class="field"><input type="text" name="name" placeholder="你的名字" required></div>
+<div class="field"><input type="email" name="email" placeholder="你的邮箱" required></div>
+<div class="field full"><textarea name="msg" placeholder="想说的话"></textarea></div>
+<div class="field full">
+<button class="btn-primary" type="submit" style="border:none;cursor:pointer;font-family:inherit"><span>发送留言</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3-6Z"/></svg></button>
+<p class="form-ok" id="form-ok">已记录，谢谢你！这个表单还没接后端，急事可以直接去博客留言。</p>
+</div>
+</form>
+<p class="form-note">表单目前只做前端演示，没有接后端；正式留言请到<a href="https://blog.budian.top/" target="_blank" rel="noopener" style="color:#FF6B4A">博客评论区</a>。</p>
+</div>
+</section>
 
-      <div class="group-item">
-        <a class="group-item-icon" href="javascript:heoWeb.scrollTo('about');">
-          <img class="group-item-icon-img" data-avatar="1" src="" alt="关于我图标" title="关于我" loading="lazy">
-        </a>
-        <div class="group-info-group">
-          <div class="group-info">
-            <a class="title" href="javascript:heoWeb.scrollTo('about');">关于我</a>
-            <a class="discription" href="javascript:heoWeb.scrollTo('about');">深入了解我的故事</a>
-          </div>
-          <div class="group-info-button">
-            <a class="linkbutton" href="javascript:heoWeb.scrollTo('about');">更多</a>
-          </div>
-        </div>
-      </div>
+</main>
 
-    </div>
-  </div>
+<footer class="site-foot">
+<div class="wrap">
+<span>© 2026 布点 · BUDIAN</span>
+<span>版式参考 Carl Brown（模板王演示），已按个人内容重做</span>
+</div>
+</footer>
 
-  <div class="footer">
-    <div class="footer-content need-padding">
-      <span class="info">Copyright © 2026 布点 保留所有权利。</span>
-      <div class="info-group">
-        <a class="info" href="https://github.com/fivor/ZrfWeb" target="_blank" rel="noopener nofollow">本站主题：ZrfWeb</a>
-        <a class="info" href="https://github.com/zhheo/HeoWeb" target="_blank" rel="noopener nofollow">原始主题：HeoWeb</a>
-      </div>
-    </div>
-  </div>
-
+<script src="app.js"></script>
 </body>
-
-<script>
-var heoWeb = {
-  showMenu: function() { document.getElementById("body").classList.add("show-menu"); },
-  hideMenu: function() { document.getElementById("body").classList.remove("show-menu"); },
-  scrollTo: function(id) {
-    var target = document.getElementById(id);
-    if (!target) return;
-    var targetPosition = target.offsetTop - 60;
-    var startPosition = window.pageYOffset;
-    var distance = targetPosition - startPosition;
-    var startTime = null;
-    function ease(t,b,c,d){ t/=d/2; if(t<1) return c/2*t*t+b; t--; return -c/2*(t*(t-2)-1)+b; }
-    function animation(currentTime){ if(startTime===null) startTime=currentTime; var el=currentTime-startTime; window.scrollTo(0,ease(el,startPosition,distance,600)); if(el<600) requestAnimationFrame(animation); }
-    requestAnimationFrame(animation);
-  }
-};
-function scrollToTopWithAnimation(){
-  var duration=600, startPosition=window.pageYOffset, distance=-window.pageYOffset, startTime=null;
-  function easeInOutQuad(t,b,c,d){ t/=d/2; if(t<1) return c/2*t*t+b; t--; return -c/2*(t*(t-2)-1)+b; }
-  function animation(currentTime){ if(!startTime) startTime=currentTime; var el=currentTime-startTime; window.scrollTo(0,easeInOutQuad(el,startPosition,distance,duration)); if(el<duration) requestAnimationFrame(animation); }
-  requestAnimationFrame(animation);
-}
-var AVATAR = "data:image/webp;base64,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";
-document.querySelectorAll("[data-avatar]").forEach(function(img){ img.src = AVATAR; });
-["favicon","apple-icon","bookmark-icon","pre-icon"].forEach(function(id){
-  var el = document.getElementById(id); if (el) el.href = AVATAR;
-});
-var menuButton = document.getElementById("nav-menu");
-menuButton.addEventListener("click", function(){
-  if (document.getElementById("body").classList.contains("show-menu")) heoWeb.hideMenu();
-  else heoWeb.showMenu();
-}, false);
-document.querySelector(".menu-list").addEventListener("click", function(){ heoWeb.hideMenu(); });
-document.querySelector(".menu-list").addEventListener("wheel", function(e){ e.preventDefault(); });
-</script>
-
 </html>
