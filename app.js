@@ -58,15 +58,4 @@
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
   });
-
-  // 表单演示
-  var form = document.getElementById('msg-form');
-  var ok = document.getElementById('form-ok');
-  if (form) {
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      if (ok) ok.style.display = 'block';
-      form.reset();
-    });
-  }
 })();
