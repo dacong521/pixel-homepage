@@ -10,12 +10,27 @@ GitHub Pages：[https://dacong521.github.io/pixel-homepage/](https://dacong521.g
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.html` | 页面结构与全部文案，头像以 data URI 内嵌 |
-| `style.css` | 全部样式，含 1180px / 900px / 420px 三档响应式断点 |
-| `app.js` | 导航滚动高亮、入场动画、技能条灌注、平滑滚动 |
+| `index.html` | **整个站点就这一个文件**：结构 + 样式 + 脚本全部内联 |
 | `.nojekyll` | 关闭 Jekyll，保证静态资源直出 |
 
-无需构建，也没有任何外部依赖（图标均为内联 SVG，字体走系统字体栈），直接推文件即可生效。
+无需构建，也没有任何外部依赖（图标均为内联 SVG，字体走系统字体栈），直接推 `index.html` 即可生效。
+
+> 之前拆开的 `style.css` / `app.js` 已合并进 `index.html`。合并后页面从 3 个请求降到 1 个，首屏不用等 CSS/JS 单独请求，也不会出现样式闪烁。旧文件从 git 历史里还能找回。
+
+## 怎么改内容
+
+打开 `index.html`，文件头部有一段「常改的地方 1–11」索引注释，按编号定位即可；每个区块上方也有中文注释。最常用的几处：
+
+| 想改什么 | 改哪里 |
+| --- | --- |
+| 配色 / 侧栏宽度 | `<style>` 最开头的 `:root` 变量 |
+| 头像、站点图标 | 侧栏 `<img>` 的 `src` 与 `<link rel="icon">`（data URI，换图要重新转 base64） |
+| 名字、一句话介绍 | `.side-name` / `.side-bio` |
+| 首屏大标题 | `<section id="home">` 里的 `h1` 和 `p.lead` |
+| 技能百分比 | 对应 `<span data-w="88">` 的数字 |
+| 新增一条作品 / 一条动态 | 复制整个 `<a class="work">` 或 `<div class="post">` 块 |
+
+样式部分按「一条声明一行 + 中文分组注释」排版（如「左侧胶囊导航」「技能：细进度条」），改颜色或间距时直接找对应注释块。
 
 ## 页面结构
 
@@ -33,7 +48,7 @@ GitHub Pages：[https://dacong521.github.io/pixel-homepage/](https://dacong521.g
 ## 移动端
 
 - 900px 以下：左侧胶囊导航变为顶部 sticky 图标栏，深色侧栏改为首屏顶部卡片
-- 已在 1440 / 390 / 360 宽度下验证：无横向溢出、无控制台报错
+- 已在 1440 / 390 宽度下逐像素比对验证：合并单文件前后渲染完全一致，无横向溢出、无控制台报错
 
 ## 待补充
 
@@ -41,7 +56,7 @@ GitHub Pages：[https://dacong521.github.io/pixel-homepage/](https://dacong521.g
 
 ## 历史版本
 
-旧版 8-bit 像素主页保存在分支 `backup/pixel-homepage`；上一版（ZrfWeb / HeoWeb 风格）可从 git 历史中找回。
+旧版 8-bit 像素主页保存在分支 `backup/pixel-homepage`；上一版（ZrfWeb / HeoWeb 风格）及拆分三文件的版本可从 git 历史中找回。
 
 ## 署名
 
