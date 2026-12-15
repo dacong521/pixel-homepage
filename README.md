@@ -1,28 +1,47 @@
-# 布点的主页 · pixel-homepage
+# 布点的个人主页
 
-基于 [ZrfWeb](https://github.com/fivor/ZrfWeb)（原始主题 [HeoWeb](https://github.com/zhheo/HeoWeb)）改造的个人单页主页，原生 HTML / CSS / JS，无构建步骤。
+奶油色底 + 右侧深色侧栏 + 左侧胶囊图标导航的单页个人主页，参考 Carl Brown 个人作品集模板的结构重做，内容与视觉全部换为个人版本。
 
-在线预览：https://dacong521.github.io/pixel-homepage/
+## 在线地址
 
-## 目录结构
+GitHub Pages：[https://dacong521.github.io/pixel-homepage/](https://dacong521.github.io/pixel-homepage/)
 
-- `index.html` — 页面结构、内联脚本与头像（data URI 内嵌）
-- `style.css` — 站点样式
-- `.nojekyll` — 关闭 GitHub Pages 的 Jekyll 处理
+## 文件说明
 
-## 链接
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 页面结构与全部文案，头像以 data URI 内嵌 |
+| `style.css` | 全部样式，含 1180px / 900px / 420px 三档响应式断点 |
+| `app.js` | 导航滚动高亮、入场动画、技能条灌注、平滑滚动、表单演示 |
+| `.nojekyll` | 关闭 Jekyll，保证静态资源直出 |
 
-- GitHub：https://github.com/dacong521
-- 博客：https://blog.budian.top/
+无需构建，也没有任何外部依赖（图标均为内联 SVG，字体走系统字体栈），直接推文件即可生效。
 
-## 本地运行
+## 页面结构
 
-直接用浏览器打开 `index.html` 即可，无需起服务。
+1. 首屏：姓名、一句介绍、两个入口按钮
+2. 关于我 + 基本信息
+3. 我在做的事（自建服务 / 写博客 / 工具数码 / 数据表格）
+4. 技能进度条（滚动到视口时触发动画）
+5. 折腾路线时间线
+6. 作品与站点卡片
+7. 最近在写（指向博客）
+8. 联系：三张信息卡 + 留言表单（仅前端演示，未接后端）
 
-## 部署
+## 移动端
 
-仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目录 `/ (root)`，保存后等待一分钟即可通过上面的预览地址访问。
+- 900px 以下：左侧胶囊导航变为顶部 sticky 图标栏，深色侧栏改为首屏顶部卡片
+- 已在 1440 / 390 / 360 宽度下验证：无横向溢出、无控制台报错
 
-## 声明
+## 待接的真实入口
 
-主题沿用 ZrfWeb / HeoWeb，个人使用随意取用。
+- 留言表单未接后端，提交仅前端提示，正式留言指向博客评论区
+- 邮箱、友链尚未提供，相关入口暂未开放
+
+## 历史版本
+
+旧版 8-bit 像素主页保存在分支 `backup/pixel-homepage`；上一版（ZrfWeb / HeoWeb 风格）可从 git 历史中找回。
+
+## 署名
+
+版式参考 Carl Brown 个人作品集模板（模板王演示），已按要求重做内容与样式。
